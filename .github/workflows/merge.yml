@@ -1,3 +1,4 @@
+
 name: Build combined IPTV playlist
 
 on:
@@ -12,11 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Merge country playlists
+      - name: Merge and filter country playlists
         run: |
           python3 - <<'PY'
           import urllib.request
-          import re
 
           countries = [
               ("Sverige", "se"),
@@ -27,31 +27,71 @@ jobs:
               ("USA", "us")
           ]
 
+          blocked = [
+              "qvc", "hsn", "tjc", "gem shopping",
+              "shop lc", "shopping channel",
+              "faith", "gospel", "church", "bible",
+              "christian", "catholic", "daystar",
+              "3abn", "himlen tv7", "taevas tv7",
+              "taivas tv7", "joel osteen",
+              "alkarma", "almagd", "ibc bakthi",
+              "akaal"
+          ]
+
           output = ["#EXTM3U"]
+          removed = []
 
           for country, code in countries:
-              url = f"https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/{code}.m3u"
-              data = urllib.request.urlopen(url, timeout=60).read().decode("utf-8-sig")
+              url = (
+                  "https://nexonic-technologies.github.io/"
+                  f"nexonic-iptv/playlists/countries/{code}.m3u"
+              )
+              data = urllib.request.urlopen(
+                  url, timeout=60
+              ).read().decode("utf-8-sig")
+
+              entries = []
+              current = []
 
               for line in data.replace("\r", "").splitlines():
                   if not line.strip() or line.startswith("#EXTM3U"):
                       continue
 
                   if line.startswith("#EXTINF"):
-                      if 'group-title="' in line:
-                          line = re.sub(
-                              r'group-title="([^"]*)"',
-                              lambda m: f'group-title="{country} | {m.group(1)}"',
-                              line,
-                              count=1
-                          )
-                      else:
-                          line = line.replace(",", f' group-title="{country}",', 1)
+                      if current:
+                          entries.append(current)
+                      current = [line]
+                  elif current:
+                      current.append(line)
 
-                  output.append(line)
+              if current:
+                  entries.append(current)
+
+              for entry in entries:
+                  info = entry[0].lower()
+                  if any(word in info for word in blocked):
+                      removed.append(entry[0])
+                      continue
+
+                  if 'group-title="' in entry[0]:
+                      import re
+                      entry[0] = re.sub(
+                          r'group-title="([^"]*)"',
+                          lambda m: f'group-title="{country} | {m.group(1)}"',
+                          entry[0],
+                          count=1
+                      )
+                  else:
+                      entry[0] = entry[0].replace(
+                          ",", f' group-title="{country}",', 1
+                      )
+
+                  output.extend(entry)
 
           with open("combined.m3u", "w", encoding="utf-8") as f:
               f.write("\n".join(output) + "\n")
+
+          print(f"Filtrerat bort {len(removed)} kanaler.")
           PY
 
       - name: Commit playlist
@@ -59,5 +99,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add combined.m3u
-          git commit -m "Build combined six-country playlist" || echo "No changes"
+          git commit -m "Filter shopping and religious channels" || echo "No changes"
           git push
