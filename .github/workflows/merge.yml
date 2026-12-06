@@ -19,6 +19,7 @@ jobs:
           import urllib.request
           import urllib.error
           import re
+          import unicodedata
           from concurrent.futures import ThreadPoolExecutor
 
           countries = [
@@ -46,38 +47,94 @@ jobs:
               "al arabiya", "alarabiya",
               "rotana", "dubai tv", "abu dhabi tv",
               "sharjah tv", "oman tv", "kuwait tv",
-              "saudi tv", "spanish dub", "espanol dub", "español",
+              "saudi tv",
+              "spanish dub", "espanol dub", "español",
               "french dub", "français dub", "francais dub",
               "hindi dub", "russian dub", "arabic dub",
               "german dub", "italian dub", "portuguese dub",
               "turkish dub", "polish dub",
               "group-title=\"spanish\"",
-              "group-title=\"french\"",
+              "group-title=\"french\""
           ]
 
-          def classify(info):
-              s = info.lower()
+          def normalize(text):
+              text = unicodedata.normalize("NFKD", text)
+              return "".join(
+                  c for c in text
+                  if not unicodedata.combining(c)
+              ).lower()
 
-              if any(x in s for x in [
+          def has_blocked_language(info):
+              # Läs språkfältet i M3U-radens metadata.
+              match = re.search(
+                  r'tvg-language=["\\']([^"\\']*)["\\']',
+                  info,
+                  re.IGNORECASE
+              )
+
+              if not match:
+                  return False
+
+              languages = normalize(match.group(1))
+
+              blocked_languages = [
+                  "spanish", "espanol", "español",
+                  "french", "francais", "français"
+              ]
+
+              return any(
+                  language in languages
+                  for language in blocked_languages
+              )
+
+          def classify(info):
+              s = normalize(info)
+
+              # Filmklassificering – undvik att ordet
+              # "action" ensamt gör vanliga kanaler till film.
+              film_words = [
                   "movie", "movies", "cinema", "film",
-                  "action", "thriller", "horror", "comedy",
-                  "sci-fi", "science fiction", "western",
-                  "classic film", "romance"
-              ]):
-                  if any(x in s for x in ["horror", "scream", "fright"]):
+                  "filmrise", "frightflix", "scream",
+                  "western", "sci-fi", "science fiction",
+                  "thriller", "horror"
+              ]
+
+              if any(x in s for x in film_words):
+                  if any(x in s for x in [
+                      "horror", "scream", "fright"
+                  ]):
                       return "Film | Skräck"
-                  if any(x in s for x in ["action", "thriller"]):
-                      return "Film | Action och thriller"
-                  if any(x in s for x in ["sci-fi", "science fiction", "space"]):
+
+                  if any(x in s for x in [
+                      "sci-fi", "science fiction"
+                  ]):
                       return "Film | Sci-fi"
-                  if any(x in s for x in ["comedy", "komedi"]):
-                      return "Film | Komedi"
-                  if any(x in s for x in ["western"]):
+
+                  if any(x in s for x in [
+                      "western"
+                  ]):
                       return "Film | Western"
-                  if any(x in s for x in ["classic", "klassiker", "nost"]):
+
+                  if any(x in s for x in [
+                      "classic", "klassiker", "nost"
+                  ]):
                       return "Film | Klassiker"
-                  if any(x in s for x in ["romance", "romantic"]):
+
+                  if any(x in s for x in [
+                      "romance", "romantic", "romant"
+                  ]):
                       return "Film | Romantik"
+
+                  if any(x in s for x in [
+                      "comedy", "komedi"
+                  ]):
+                      return "Film | Komedi"
+
+                  if any(x in s for x in [
+                      "action", "thriller"
+                  ]):
+                      return "Film | Action och thriller"
+
                   return "Film | Blandat"
 
               if any(x in s for x in [
@@ -121,13 +178,19 @@ jobs:
                               "Range": "bytes=0-0"
                           }
                       )
-                      with urllib.request.urlopen(req, timeout=6) as response:
+
+                      with urllib.request.urlopen(
+                          req, timeout=6
+                      ) as response:
                           return True
+
                   except urllib.error.HTTPError as e:
                       if e.code in (404, 410):
                           continue
                       return True
+
                   except Exception:
+                      # Tillfälliga fel ska inte ta bort kanalen.
                       return True
 
               return False
@@ -144,9 +207,10 @@ jobs:
               )
 
               print(f"Hämtar {country}...")
-              data = urllib.request.urlopen(url, timeout=60).read().decode(
-                  "utf-8-sig"
-              )
+
+              data = urllib.request.urlopen(
+                  url, timeout=60
+              ).read().decode("utf-8-sig")
 
               entries = []
               current = []
@@ -159,6 +223,7 @@ jobs:
                       if current:
                           entries.append(current)
                       current = [line]
+
                   elif current:
                       current.append(line)
 
@@ -168,7 +233,14 @@ jobs:
               for entry in entries:
                   info = entry[0].lower()
 
+                  # Ta bort oönskade kanaler.
                   if any(word in info for word in blocked):
+                      removed += 1
+                      continue
+
+                  # Ta bort kanaler med spanska/franska
+                  # uttryckligen angivet i tvg-language.
+                  if has_blocked_language(entry[0]):
                       removed += 1
                       continue
 
@@ -183,6 +255,7 @@ jobs:
 
                   # Ta bort exakta dubbletter av strömlänkar.
                   unique_urls = []
+
                   for stream in stream_urls:
                       if stream not in seen_urls:
                           seen_urls.add(stream)
@@ -202,7 +275,10 @@ jobs:
                   if category:
                       group = category
                   else:
-                      match = re.search(r'group-title="([^"]*)"', entry[0])
+                      match = re.search(
+                          r'group-title="([^"]*)"',
+                          entry[0]
+                      )
                       original = match.group(1) if match else "Övrigt"
                       group = f"{country} | {original}"
 
@@ -215,7 +291,9 @@ jobs:
                       )
                   else:
                       entry[0] = entry[0].replace(
-                          ",", f' group-title="{group}",', 1
+                          ",",
+                          f' group-title="{group}",',
+                          1
                       )
 
                   entries_all.append(entry)
@@ -223,7 +301,9 @@ jobs:
           print("Kontrollerar strömlänkar...")
 
           with ThreadPoolExecutor(max_workers=12) as executor:
-              results = list(executor.map(check_stream, entries_all))
+              results = list(
+                  executor.map(check_stream, entries_all)
+              )
 
           for entry, working in zip(entries_all, results):
               if working:
@@ -231,11 +311,18 @@ jobs:
               else:
                   removed += 1
 
-          with open("combined.m3u", "w", encoding="utf-8") as f:
+          with open(
+              "combined.m3u", "w", encoding="utf-8"
+          ) as f:
               f.write("\n".join(output) + "\n")
 
+          channel_count = sum(
+              1 for line in output
+              if line.startswith("#EXTINF")
+          )
+
           print(f"Klart! Bortfiltrerade kanaler: {removed}")
-          print(f"Kanaler kvar: {len(output)}")
+          print(f"Kanaler kvar: {channel_count}")
           PY
 
           python3 build_playlist.py
