@@ -49,7 +49,7 @@ jobs:
         run: python3 build_epg.py --playlist combined.m3u --source-root epg-src/sites --output epg.channels.xml
 
       - name: Download programme listings
-        run: NODE_OPTIONS=--max-old-space-size=6000 npm run grab -- --channels=../epg.channels.xml --output=../epg.xml --days=2 --maxConnections=1
+        run: NODE_OPTIONS=--max-old-space-size=6000 npm run grab -- --channels=../epg.channels.xml --output=../epg.xml --days=3 --maxConnections=1
         working-directory: epg-src
 
       - name: Remove channels without programme data
@@ -82,8 +82,11 @@ jobs:
           programmes = root.findall("programme")
           print(f"EPG-kanaler: {len(channels)}")
           print(f"Programrader: {len(programmes)}")
-          if not channels or not programmes:
-              raise SystemExit("EPG-filen saknar kanaler eller programdata")
+          if len(channels) < 30 or len(programmes) < 300:
+              raise SystemExit(
+                  f"EPG-täckningen är för liten: {len(channels)} kanaler, "
+                  f"{len(programmes)} program"
+              )
           PY
 
       - name: Publish guide
