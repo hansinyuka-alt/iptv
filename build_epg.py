@@ -24,10 +24,14 @@ SOURCE_FILES = [
     "epgshare01.online/epgshare01.online_NZ1.channels.xml",
     "epgshare01.online/epgshare01.online_FI1.channels.xml",
     "epgshare01.online/epgshare01.online_RALLY_TV1.channels.xml",
+    "tv24.se/tv24.se.channels.xml",
+    "tv.nu/tv.nu.channels.xml",
+    "tvguide.com/tvguide.com.channels.xml",
+    "tvpassport.com/tvpassport.com.channels.xml",
+    "xumo.tv/xumo.tv.channels.xml",
 ]
 
-# These are deliberate, one-to-one matches where the listing provider uses
-# a slightly different channel label from the M3U.
+# Deliberate, one-to-one matches for provider labels that differ from listings.
 ALIASES = {
     "svt1": ("allente.se", "20001"),
     "svt2": ("allente.se", "20002"),
@@ -95,26 +99,34 @@ def build(playlist_path: Path, source_root: Path, output_path: Path):
     by_source_key = {(s["site"], s["site_id"]): s for s in sources}
     matched = []
     used_ids = set()
+    used_source_keys = set()
+
+    def available(source):
+        return (source["site"], source["site_id"]) not in used_source_keys
 
     for channel in playlist:
         channel_id = channel["id"]
         channel_name = channel["name"]
         key = normalize(channel_name)
 
-        # First use an exact tvg-id match from a source that already knows it.
+        # First use an exact tvg-id match.
         candidate = next(
-            (s for s in sources if s["xmltv_id"] and s["xmltv_id"] == channel_id),
+            (s for s in sources
+             if s["xmltv_id"] == channel_id and available(s)),
             None,
         )
 
         # Then apply only explicit, reviewed aliases.
         if candidate is None and key in ALIASES:
             candidate = by_source_key.get(ALIASES[key])
+            if candidate is not None and not available(candidate):
+                candidate = None
 
         # Finally use exact channel-name matches, never fuzzy guesses.
         if candidate is None:
             candidate = next(
-                (s for s in sources if normalize(s["name"]) == key),
+                (s for s in sources
+                 if normalize(s["name"]) == key and available(s)),
                 None,
             )
 
@@ -123,6 +135,7 @@ def build(playlist_path: Path, source_root: Path, output_path: Path):
 
         matched.append((channel, candidate))
         used_ids.add(channel_id)
+        used_source_keys.add((candidate["site"], candidate["site_id"]))
 
     root = ET.Element("channels")
     for channel, source in matched:
@@ -130,7 +143,7 @@ def build(playlist_path: Path, source_root: Path, output_path: Path):
             "site": source["site"],
             "site_id": source["site_id"],
             "lang": source["lang"],
-            # Always publish the ID used by our M3U, so Kodi can match it.
+            # Publish the exact ID used by our M3U so Kodi can match it.
             "xmltv_id": channel["id"],
         })
         item.text = channel["name"]
