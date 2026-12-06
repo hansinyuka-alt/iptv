@@ -39,8 +39,6 @@ https://yletv.akamaized.net/hls/live/622365/yletv1fin/index.m3u8
 https://yletv.akamaized.net/hls/live/622366/yletv2fin/index.m3u8
 #EXTINF:-1 tvg-id="Eveo.fi@SD" tvg-name="Eveo" tvg-country="FI" tvg-language="Finnish" tvg-logo="https://i.imgur.com/fFIq7tY.png" group-title="Finland | General" x-tier="community" x-status="verified" x-quality="720p",Eveo
 https://live-fi.tvkaista.net/eveo/live.m3u8?hd=true
-#EXTINF:-1 tvg-id="HimlenTV7.fi@SD" tvg-name="Himlen TV7" tvg-country="FI" tvg-language="Swedish" tvg-logo="https://i.imgur.com/k8a7KNn.png" group-title="Finland | Culture" x-tier="community" x-status="verified" x-quality="1080p",Himlen TV7
-https://vod.tv7.fi/tv7-se/smil:tv7-se.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="Jim.fi@SD" tvg-name="Jim" tvg-country="FI" tvg-language="Finnish" tvg-logo="https://i.imgur.com/PkMgY0K.png" group-title="Finland | Entertainment" x-tier="community" x-status="verified" x-quality="720p",Jim
 https://live-fi.tvkaista.net/jim/live.m3u8?hd=true
 #EXTINF:-1 tvg-id="JRTVJarviradio.fi@SD" tvg-name="JRTV Jarviradio" tvg-country="FI" tvg-language="Finnish" tvg-logo="https://jarviradio.fi/jrtv2/wp-content/uploads/2022/01/jrtv1.jpg" group-title="Finland | Music" x-tier="community" x-status="verified" x-quality="1080p",JRTV Jarviradio
@@ -57,10 +55,6 @@ https://live-fi.tvkaista.net/mtv3/live.m3u8
 https://live-fi.tvkaista.net/nelonen/live.m3u8
 #EXTINF:-1 tvg-id="OnniTV.fi@SD" tvg-name="Onni TV" tvg-country="FI" tvg-language="Finnish" tvg-logo="https://i.imgur.com/Vba4jUk.png" group-title="Finland | General" x-tier="community" x-status="verified" x-quality="720p",Onni TV
 https://onnitv.digitacdn.net/live/ott/onnitv/playlist.m3u8
-#EXTINF:-1 tvg-id="TaevasTV7.fi@SD" tvg-name="Taevas TV7" tvg-country="FI" tvg-language="Estonian" tvg-logo="https://i.imgur.com/usXedIj.png" group-title="Finland | Culture" x-tier="community" x-status="verified" x-quality="1080p",Taevas TV7
-https://vod.tv7.fi/tv7-ee/smil:tv7-ee.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="TaivasTV7.fi@SD" tvg-name="Taivas TV7" tvg-country="FI" tvg-language="Finnish" tvg-logo="https://i.imgur.com/JyJNiXy.png" group-title="Finland | Culture" x-tier="community" x-status="verified" x-quality="1080p",Taivas TV7
-https://vod.tv7.fi/tv7-fi/smil:tv7-fi.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="AfghanistanInternational.uk@SD" tvg-name="Afghanistan International" tvg-country="UK" tvg-language="Pashto;Arabic;English" group-title="Storbritannien | News",Afghanistan International
 https://hls.afintl.com/hls/stream.m3u8
 #EXTINF:-1 tvg-id="AnandTV.uk@SD" tvg-name="Anand TV" tvg-country="UK" tvg-language="Malayalam" group-title="Storbritannien | General",Anand TV
@@ -73,8 +67,6 @@ https://iranefardalive.com/stream/live.m3u8
 https://live-uk.s4c-cdn.co.uk/out/v1/a0134f1fd5a2461b9422b574566d4442/live_uk.m3u8
 #EXTINF:-1 tvg-id="AfrobeatTVEntertainment.uk@SD" tvg-name="Afrobeat TV Entertainment" tvg-country="UK" tvg-language="English" tvg-logo="https://i.imgur.com/232ndRK.png" group-title="Storbritannien | Music" x-tier="community" x-status="verified" x-quality="1080p",Afrobeat TV Entertainment
 https://stream.ecable.tv/afrobeats/index.m3u8
-#EXTINF:-1 tvg-id="AkaalChannel.uk@SD" tvg-name="Akaal Channel" tvg-country="UK" tvg-language="Punjabi;English" tvg-logo="https://i.imgur.com/K81vNbk.png" group-title="Storbritannien | Culture" x-tier="community" x-status="verified" x-quality="sd",Akaal Channel
-https://cdn-globecast.akamaized.net/live/eds/akaal_tv/hls1_smart_akaal/akaal_tv.m3u8
 #EXTINF:-1 tvg-id="AlHiwarTV.uk@SD" tvg-name="Al Hiwar TV" tvg-country="UK" tvg-language="Arabic" tvg-logo="https://i.imgur.com/UjOxwdd.png" group-title="Storbritannien | Education" x-tier="community" x-status="verified" x-quality="1080p",Al Hiwar TV
 https://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="ATNBanglaUK.uk@SD" tvg-name="ATN Bangla UK" tvg-country="UK" tvg-language="Bengali" tvg-logo="https://i.imgur.com/vFpjggf.png" group-title="Storbritannien | General" x-tier="community" x-status="verified" x-quality="sd",ATN Bangla UK
@@ -123,10 +115,6 @@ https://stream8.cinerama.uz/1442/tracks-v1a1/mono.m3u8
 https://cdn.global.elektamedia.com/live/c7eds/ENT_Channel/SA_LIVE_hls_enc/master.m3u8
 #EXTINF:-1 tvg-id="ENTFamily.uk@HD" tvg-name="ENT Family" tvg-country="UK" tvg-language="Spanish" tvg-logo="https://static.elektamedia.com/ch/entf.png" group-title="Storbritannien | Entertainment" x-tier="community" x-status="verified" x-quality="1080p",ENT Family
 https://cdn.global.elektamedia.com/live/c7eds/ENT_Family/SA_LIVE_hls_enc/master.m3u8
-#EXTINF:-1 tvg-id="FaithUK.uk@SD" tvg-name="Faith UK" tvg-country="UK" tvg-language="English" tvg-logo="https://i.imgur.com/mn8I2wt.png" group-title="Storbritannien | Culture" x-tier="community" x-status="verified" x-quality="1080p",Faith UK
-https://faithnow-hls.secdn.net/faithnow-c-channel/play/FaithUK.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="FaithWorldTV.uk@SD" tvg-name="Faith World TV" tvg-country="UK" tvg-language="English" tvg-logo="https://i.imgur.com/RLHRjQ3.png" group-title="Storbritannien | Culture" x-tier="community" x-status="verified" x-quality="1080p",Faith World TV
-https://faithworldtv.abs.tv/1826926230/index.m3u8
 #EXTINF:-1 tvg-id="FIFAPlus.uk@English" tvg-name="FIFA+" tvg-country="UK" tvg-language="English" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/9c/FIFA%2B_%282025%29.svg" group-title="Storbritannien | Sports" x-tier="community" x-status="verified" x-quality="1080p",FIFA+
 https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-id="FIFAPlus.uk@German" tvg-name="FIFA+ (German)" tvg-country="UK" tvg-language="German" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/9c/FIFA%2B_%282025%29.svg" group-title="Storbritannien | Sports" x-tier="community" x-status="verified" x-quality="720p",FIFA+ (German)
@@ -145,8 +133,6 @@ https://l5.cloudskep.com/hellenictv/htv/playlist.m3u8
 https://lo3.gemporia.com/abrhobbymakerukgfx/smil:livestreamFullHD.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="HorseCountryTV.uk@SD" tvg-name="Horse & Country TV" tvg-country="UK" tvg-language="English" tvg-logo="https://i.imgur.com/1x6zYZr.png" group-title="Storbritannien | Lifestyle" x-tier="community" x-status="verified" x-quality="1080p",Horse & Country TV
 https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8
-#EXTINF:-1 tvg-id="IBCBakthi.uk@SD" tvg-name="IBC Bakthi" tvg-country="UK" tvg-language="Tamil" tvg-logo="https://i.imgur.com/ZNEz5Wx.png" group-title="Storbritannien | Culture" x-tier="community" x-status="verified" x-quality="720p",IBC Bakthi
-https://ibc.massstream.net/IBC2/index.m3u8
 #EXTINF:-1 tvg-id="IBCTamil.uk@SD" tvg-name="IBC Tamil" tvg-country="UK" tvg-language="Tamil" tvg-logo="https://i.imgur.com/uVt9vBa.png" group-title="Storbritannien | General" x-tier="community" x-status="verified" x-quality="720p",IBC Tamil
 https://ibc.massstream.net/IBC/index.m3u8
 #EXTINF:-1 tvg-id="IqraBangla.uk@SD" tvg-name="Iqra Bangla" tvg-country="UK" tvg-language="Bengali" tvg-logo="https://i.imgur.com/BZBZAeC.png" group-title="Storbritannien | Culture" x-tier="community" x-status="verified" x-quality="sd",Iqra Bangla
@@ -191,14 +177,6 @@ https://lightning-now90s-samsungnz.amagi.tv/playlist.m3u8
 https://panjabtv.akamaized.net/panjabtv/panjabtvhlsout/playlist.m3u8
 #EXTINF:-1 tvg-id="Pop.uk@SD" tvg-name="Pop" tvg-country="UK" tvg-language="English" tvg-logo="https://i.imgur.com/fGUlCY3.png" group-title="Storbritannien | General" x-tier="community" x-status="verified" x-quality="1080p",Pop
 https://narrative-popkids-rakuten.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="QVC.uk@SD" tvg-name="QVC" tvg-country="UK" tvg-language="English" tvg-logo="https://i.imgur.com/6TWUVrh.png" group-title="Storbritannien | Lifestyle" x-tier="community" x-status="verified" x-quality="sd",QVC
-https://qvcuk-live.akamaized.net/hls/live/2097112/qvc/master.m3u8
-#EXTINF:-1 tvg-id="QVCBeauty.uk@SD" tvg-name="QVC Beauty" tvg-country="UK" tvg-language="English" tvg-logo="https://i.imgur.com/ZBHtqk1.png" group-title="Storbritannien | Lifestyle" x-tier="community" x-status="verified" x-quality="sd",QVC Beauty
-https://qvcuk-live.akamaized.net/hls/live/2097112/qby/master.m3u8
-#EXTINF:-1 tvg-id="QVCExtra.uk@SD" tvg-name="QVC Extra" tvg-country="UK" tvg-language="English" tvg-logo="https://i.imgur.com/TIe5T9Z.png" group-title="Storbritannien | Lifestyle" x-tier="community" x-status="verified" x-quality="sd",QVC Extra
-https://qvcuk-live.akamaized.net/hls/live/2097112/qex/master.m3u8
-#EXTINF:-1 tvg-id="QVCStyle.uk@SD" tvg-name="QVC Style" tvg-country="UK" tvg-language="English" tvg-logo="https://i.imgur.com/6HZlLL3.png" group-title="Storbritannien | Lifestyle" x-tier="community" x-status="verified" x-quality="sd",QVC Style
-https://qvcuk-live.akamaized.net/hls/live/2097112/qst/master.m3u8
 #EXTINF:-1 tvg-id="RealWild.uk@SD" tvg-name="Real Wild" tvg-country="UK" tvg-language="English" tvg-logo="https://i.imgur.com/T9HHmAO.png" group-title="Storbritannien | General" x-tier="community" x-status="verified" x-quality="1080p",Real Wild
 https://lds-realwild-vizio.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="SangatTV.uk@SD" tvg-name="Sangat TV" tvg-country="UK" tvg-language="English" tvg-logo="https://upload.wikimedia.org/wikipedia/en/c/c3/Sangat_TV_logo.png" group-title="Storbritannien | General" x-tier="community" x-status="verified" x-quality="720p",Sangat TV
@@ -217,8 +195,6 @@ https://rightsboosterltd-scl-1-us.xumo.wurl.tv/playlist.m3u8
 https://dy9gbyiaxw0rb.cloudfront.net/master.m3u8
 #EXTINF:-1 tvg-id="TinyPop.uk@SD" tvg-name="Tiny Pop" tvg-country="UK" tvg-language="English" tvg-logo="https://i.imgur.com/zCTf71x.png" group-title="Storbritannien | Kids" x-tier="community" x-status="verified" x-quality="1080p",Tiny Pop
 https://amg01753-narrativeuk-amg01753c1-rakuten-uk-2339.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="TJC.uk@SD" tvg-name="TJC" tvg-country="UK" tvg-language="English" tvg-logo="https://i.imgur.com/fk5rEje.png" group-title="Storbritannien | Lifestyle" x-tier="community" x-status="verified" x-quality="1080p",TJC
-https://cdn-shop-lc-01.vos360.video/Content/HLS_HLS/Live/channel(HDTJCcustomGFX)/master.m3u8
 #EXTINF:-1 tvg-id="TopGear.uk@SD" tvg-name="Top Gear" tvg-country="UK" tvg-language="English" tvg-logo="https://i.imgur.com/S6Su6QH.png" group-title="Storbritannien | Entertainment" x-tier="community" x-status="verified" x-quality="1080p",Top Gear
 https://amg00793-amg00793c5-vizio-us-2666.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbctopgear8minother-vizious/playlist.m3u8
 #EXTINF:-1 tvg-id="Totalmusic.uk@HD" tvg-name="Totalmusic" tvg-country="UK" tvg-language="Spanish" tvg-logo="https://static.elektamedia.com/ch/tmc_main.png" group-title="Storbritannien | Music" x-tier="community" x-status="verified" x-quality="1080p",Totalmusic
@@ -375,20 +351,6 @@ https://30a-tv.com/feeds/vidaa/golf.m3u8
 https://30a-tv.com/music.m3u8
 #EXTINF:-1 tvg-id="30ATheBeachShow.us@SD" tvg-name="30A The Beach Show" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/0j5Aget.png" group-title="USA | Lifestyle" x-tier="community" x-status="verified" x-quality="720p",30A The Beach Show
 https://30a-tv.com/beachy.m3u8
-#EXTINF:-1 tvg-id="3ABNEnglish.us@SD" tvg-name="3ABN English" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/16DMxP4.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="720p",3ABN English
-https://3abn.bozztv.com/3abn2/3abn_live/smil:3abn_live.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="3ABNFrench.us@SD" tvg-name="3ABN French" tvg-country="US" tvg-language="French" tvg-logo="https://i.imgur.com/B5gsM7m.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="720p",3ABN French
-https://3abn.bozztv.com/3abn2/Fre_live/smil:Fre_live.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="3ABNInternational.us@SD" tvg-name="3ABN International" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/IecOZHR.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="720p",3ABN International
-https://3abn.bozztv.com/3abn2/Int_live/smil:Int_live.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="3ABNKids.us@SD" tvg-name="3ABN Kids" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/z3npqO1.png" group-title="USA | Kids" x-tier="community" x-status="verified" x-quality="720p",3ABN Kids
-https://3abn.bozztv.com/3abn2/Kids_live/smil:Kids_live.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="3ABNLatino.us@SD" tvg-name="3ABN Latino" tvg-country="US" tvg-language="Spanish" tvg-logo="https://i.imgur.com/D580Km9.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="720p",3ABN Latino
-https://3abn.bozztv.com/3abn2/Lat_live/smil:Lat_live.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="3ABNPraiseHimMusicNetwork.us@SD" tvg-name="3ABN Praise Him Music Network" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/iBcqT8L.png" group-title="USA | Music" x-tier="community" x-status="verified" x-quality="720p",3ABN Praise Him Music Network
-https://3abn.bozztv.com/3abn1/PraiseHim/smil:PraiseHim.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="3ABNProclaimNetwork.us@SD" tvg-name="3ABN Proclaim! Network" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/K9ah20m.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="720p",3ABN Proclaim! Network
-https://3abn.bozztv.com/3abn2/Pro_live/smil:Pro_live.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="3TV.us@KTVK" tvg-name="3TV" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/kQ1x2yK.png" group-title="USA | General" x-tier="community" x-status="verified" x-quality="1080p",3TV
 https://amg00312-amg00312c59-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c59-amgplt0022/playlist.m3u8
 #EXTINF:-1 tvg-id="6WiseTv.us@SD" tvg-name="6 Wise Tv" tvg-country="US" tvg-language="Spanish" group-title="USA | Entertainment" x-tier="community" x-status="verified" x-quality="720p",6 Wise Tv
@@ -441,8 +403,6 @@ https://vietprocast.app/hls/abhp/index.m3u8
 https://mediaserver.abnvideos.com/streams/abnafghanistan.m3u8
 #EXTINF:-1 tvg-id="ABNAfrica.us@SD" tvg-name="ABN Africa" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/SLrX8Ef.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="sd",ABN Africa
 https://mediaserver.abnvideos.com/streams/abnafrica.m3u8
-#EXTINF:-1 tvg-id="ABNBibleMoviesChannel.us@SD" tvg-name="ABN Bible Movies Channel" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/NCqZdaL.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="720p",ABN Bible Movies Channel
-https://mediaserver.abnvideos.com/streams/abnbiblemovies.m3u8
 #EXTINF:-1 tvg-id="ABNChina.us@SD" tvg-name="ABN China" tvg-country="US" tvg-language="Chinese" tvg-logo="https://i.imgur.com/zagVLQH.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="720p",ABN China
 https://mediaserver.abnvideos.com/streams/abnchina.m3u8
 #EXTINF:-1 tvg-id="ABNTVIndia.us@SD" tvg-name="ABN TV India" tvg-country="US" tvg-language="Hindi" tvg-logo="https://i.imgur.com/VcZn60X.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="sd",ABN TV India
@@ -491,26 +451,8 @@ https://install.akctvcontrol.com/speed/broadcast/140/desktop-playlist.m3u8
 https://5d658d7e9f562.streamlock.net/alfadytv.tv/alfadytv.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="AlMahdiTV.us@SD" tvg-name="Al-Mahdi TV" tvg-country="US" tvg-language="Persian" tvg-logo="https://i.imgur.com/S1YM83i.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Al-Mahdi TV
 https://iptv.almahditv.com/almahditv/playlist.m3u8
-#EXTINF:-1 tvg-id="AlkarmaTVAustralia.us@SD" tvg-name="Alkarma TV Australia" tvg-country="US" tvg-language="Arabic" tvg-logo="https://i.imgur.com/90ykspa.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Alkarma TV Australia
-https://5a8308add0b31.streamlock.net/alkarmatv.com/alkarmaau.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="AlkarmaTVFamily.us@SD" tvg-name="Alkarma TV Family" tvg-country="US" tvg-language="Arabic" tvg-logo="https://i.imgur.com/yUEuQA2.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Alkarma TV Family
-https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmaNA2.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="AlkarmaTVMiddleEast.us@SD" tvg-name="Alkarma TV Middle East" tvg-country="US" tvg-language="Arabic" tvg-logo="https://i.imgur.com/6OmNw5A.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Alkarma TV Middle East
-https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmame1.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="AlkarmaTVNorthAmericaCanada.us@SD" tvg-name="Alkarma TV North America & Canada" tvg-country="US" tvg-language="Arabic" tvg-logo="https://i.imgur.com/pnm60bq.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Alkarma TV North America & Canada
-https://5aafcc5de91f1.streamlock.net/alkarmatv.com/alkarmana1.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="AlkarmaTVPraise.us@SD" tvg-name="Alkarma TV Praise" tvg-country="US" tvg-language="Arabic" tvg-logo="https://i.imgur.com/bJLKkou.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Alkarma TV Praise
-https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmapa.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="AlkarmaTVTalmazaDiscipleship.us@SD" tvg-name="Alkarma TV Talmaza Discipleship" tvg-country="US" tvg-language="Arabic" tvg-logo="https://i.imgur.com/t2ZkRbr.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Alkarma TV Talmaza Discipleship
-https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmame2.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="AlkarmaTVYouthEnglish.us@SD" tvg-name="Alkarma TV Youth & English" tvg-country="US" tvg-language="Arabic" tvg-logo="https://i.imgur.com/kpuO8m7.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Alkarma TV Youth & English
-https://5aafcc5de91f1.streamlock.net/alkarmatv.com/alkarmaus.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="AllRealitybyWEtv.us@SD" tvg-name="All Reality by WE tv" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/hbJAs8h.png" group-title="USA | Series" x-tier="community" x-status="verified" x-quality="1080p",All Reality by WE tv
 https://amc-absolutereality-1-us.vizio.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="AlmagdTVMiddleEast.us@SD" tvg-name="Almagd TV Middle East" tvg-country="US" tvg-language="Arabic;English" tvg-logo="https://i.imgur.com/3pUik3b.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="720p",Almagd TV Middle East
-https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="AlmagdTVNorthAmerica.us@SD" tvg-name="Almagd TV North America" tvg-country="US" tvg-language="Arabic;English" tvg-logo="https://i.imgur.com/3pUik3b.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="720p",Almagd TV North America
-https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="AlwaysFunnyVideos.us@SD" tvg-name="Always Funny Videos" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/vfdN5Xl.png" group-title="USA | Series" x-tier="community" x-status="verified" x-quality="720p",Always Funny Videos
 https://linear-12.frequency.stream/mt/vizio/12/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="AmazingFactsTV.us@SD" tvg-name="Amazing Facts TV" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/3XrLoCF.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Amazing Facts TV
@@ -645,10 +587,6 @@ https://a-cdn.klowdtv.com/live2/carstv_720p/playlist.m3u8
 https://turnerlive.warnermediacdn.com/hls/live/2023160/tooneast/noslate/VIDEO_3_1928000.m3u8
 #EXTINF:-1 tvg-id="CartoonNetworkLatinAmerica.us@Brazil" tvg-name="Cartoon Network Latin America (Brazil)" tvg-country="US" tvg-language="Portuguese" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png" group-title="USA | Kids" x-tier="community" x-status="verified" x-quality="sd",Cartoon Network Latin America (Brazil)
 https://cdn-1.netplaygo.com.br/CARTOON_NETWORK/tracks-v1a3/mono.m3u8
-#EXTINF:-1 tvg-id="CatholicFaithNetwork.us@SD" tvg-name="Catholic Faith Network" tvg-country="US" tvg-language="English" tvg-logo="https://upload.wikimedia.org/wikipedia/en/0/07/Catholic_Faith_Network_2018.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="720p",Catholic Faith Network
-https://uni8rtmp.tulix.tv/cfntv/cfntv/playlist.m3u8
-#EXTINF:-1 tvg-id="CatholicTV.us@SD" tvg-name="Catholic TV" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/EL0rWD3.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Catholic TV
-https://catholictvhd-lh.akamaized.net/hls/live/2043390/CTVLiveHD/master.m3u8
 #EXTINF:-1 tvg-id="CBS.us@KIROTV" tvg-name="CBS (KIRO-TV)" tvg-country="US" tvg-language="English" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/CBS_logo_%282020%29.svg/960px-CBS_logo_%282020%29.svg.png" group-title="USA | General" x-tier="community" x-status="verified" x-quality="1080p",CBS (KIRO-TV)
 https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00327-coxmediagroup-kirobreaking-ono/playlist.m3u8
 #EXTINF:-1 tvg-id="CBS.us@KMTVTV" tvg-name="CBS (KMTV-TV)" tvg-country="US" tvg-language="English" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/CBS_logo_%282020%29.svg/960px-CBS_logo_%282020%29.svg.png" group-title="USA | General" x-tier="community" x-status="verified" x-quality="1080p",CBS (KMTV-TV)
@@ -763,10 +701,6 @@ https://livestream.telvue.com/cvtv1/f7b44cfafd5c52223d5498196c8a2e7b.sdp/playlis
 https://livestream-us-east-edge-2.granicusops.com/live/cypressca/live-1-a/playlist.m3u8
 #EXTINF:-1 tvg-id="Dateline247.us@SD" tvg-name="Dateline 24/7" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/8mAJuut.png" group-title="USA | Documentary" x-tier="community" x-status="verified" x-quality="1080p",Dateline 24/7
 https://dz59iptwz5rxs.cloudfront.net/live/master.m3u8
-#EXTINF:-1 tvg-id="DaystarTV.us@SD" tvg-name="Daystar TV" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/IjzCv8f.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Daystar TV
-https://live-mcl.cdn01.net/smarttv/48vy43564/playlist.m3u8
-#EXTINF:-1 tvg-id="DaystarTVEspanol.us@SD" tvg-name="Daystar TV Espanol" tvg-country="US" tvg-language="Spanish" tvg-logo="https://i.imgur.com/4nP7j4M.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="720p",Daystar TV Espanol
-https://live-mcl.cdn01.net/smarttv/64wj6m6d8/playlist.m3u8
 #EXTINF:-1 tvg-id="DeadlyWomen.us@UK" tvg-name="Deadly Women" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/dDVZ5Vd.png" group-title="USA | Documentary" x-tier="community" x-status="verified" x-quality="1080p",Deadly Women
 https://d1mgh147xpmgs8.cloudfront.net/DeadlyWomen_GB.m3u8
 #EXTINF:-1 tvg-id="DealorNoDeal.us@SD" tvg-name="Deal or No Deal" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/lZvNXA1.png" group-title="USA | Series" x-tier="community" x-status="verified" x-quality="1080p",Deal or No Deal
@@ -813,8 +747,6 @@ https://rpn.bozztv.com/ebstv/ebstv/index.m3u8
 https://rpn.bozztv.com/ebstv/ebscinema/index.m3u8
 #EXTINF:-1 tvg-id="EBSMusika.us@SD" tvg-name="EBS Musika" tvg-country="US" tvg-language="Amharic" tvg-logo="https://i.imgur.com/lSpplhD.png" group-title="USA | Music" x-tier="community" x-status="verified" x-quality="1080p",EBS Musika
 https://rpn.bozztv.com/ebstv/ebsmusika/index.m3u8
-#EXTINF:-1 tvg-id="ElevationChurchNetwork.us@HD" tvg-name="Elevation Church Network" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/VosP75g.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Elevation Church Network
-https://linear-1066.frequency.stream/dist/stirr/1066/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="EntertainmentTonight.us@SD" tvg-name="Entertainment Tonight" tvg-country="US" tvg-language="English" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Entertainment_Tonight_2021.svg/960px-Entertainment_Tonight_2021.svg.png" group-title="USA | News" x-tier="community" x-status="verified" x-quality="1080p",Entertainment Tonight
 https://enterbcef94b.airspace-cdn.cbsivideo.com/master.m3u8
 #EXTINF:-1 tvg-id="EntrepreneurTV.us@SD" tvg-name="EntrepreneurTV" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/isRfHYZ.png" group-title="USA | Business" x-tier="community" x-status="verified" x-quality="720p",EntrepreneurTV
@@ -827,8 +759,6 @@ https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho.m3u8
 https://estrellatv-xumo.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="FailArmy.us@UK" tvg-name="FailArmy (UK)" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/VIpQJxL.png" group-title="USA | Entertainment" x-tier="community" x-status="verified" x-quality="720p",FailArmy (UK)
 https://failarmy-international-gb.samsung.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="FaithTV.us@SD" tvg-name="Faith TV" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/lUBnKK1.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Faith TV
-https://faithnow-hls.secdn.net/faithnow-holland-channel/play/FaithTV.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="FashionFinds.us@SD" tvg-name="Fashion Finds" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/GvDRZgq.png" group-title="USA | Lifestyle" x-tier="community" x-status="verified" x-quality="720p",Fashion Finds
 https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc5us/master.m3u8
 #EXTINF:-1 tvg-id="FearFactor.us@US" tvg-name="Fear Factor" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/CIYnLWz.png" group-title="USA | Series" x-tier="community" x-status="verified" x-quality="1080p",Fear Factor
@@ -909,8 +839,6 @@ https://a-cdn.klowdtv.com/live2/gsn_720p/playlist.m3u8
 http://liveen24-manminglobal3.ktcdn.co.kr/liveen24/gcnus_1300k.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="GEBNetwork.us@KBPXLD" tvg-name="GEB Network (KBPX-LD)" tvg-country="US" tvg-language="Vietnamese" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e8/GEB_logo_blue.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",GEB Network (KBPX-LD)
 https://edge1.lifestreamcdn.com/live/geb/playlist.m3u8
-#EXTINF:-1 tvg-id="GemShoppingNetwork.us@SD" tvg-name="Gem Shopping Network" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/WlHEpAu.png" group-title="USA | Lifestyle" x-tier="community" x-status="verified" x-quality="1080p",Gem Shopping Network
-https://amg01460-gemshoppingnetw-gem-ono-x662c.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="GenesisScienceNetwork.us@SD" tvg-name="Genesis Science Network" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/CFAn996.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="720p",Genesis Science Network
 https://2-fss-1.streamhoster.com/pl_122/amlst:206018-2645902/playlist.m3u8
 #EXTINF:-1 tvg-id="Getfactual.us@UK" tvg-name="Get.factual" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/4oVcjLd.png" group-title="USA | Documentary" x-tier="community" x-status="verified" x-quality="720p",Get.factual
@@ -939,8 +867,6 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-gritxtra-tabl
 https://h5cul1yar48um3t.wcetv.com/hls/gdtv.m3u8
 #EXTINF:-1 tvg-id="HappyKids.us@SD" tvg-name="HappyKids" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/cPrUCFw.png" group-title="USA | Kids" x-tier="community" x-status="verified" x-quality="1080p",HappyKids
 https://dil9xdvretp0f.cloudfront.net/index.m3u8
-#EXTINF:-1 tvg-id="HarmonyGospelMusicTV.us@SD" tvg-name="Harmony Gospel Music TV" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/iDiGBE3.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Harmony Gospel Music TV
-https://tgn.bozztv.com/watc57/watc57-harmony/watc57-harmony/index.m3u8
 #EXTINF:-1 tvg-id="HasbroLegends.us@SD" tvg-name="Hasbro Legends" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/JDM9rEV.png" group-title="USA | Kids" x-tier="community" x-status="verified" x-quality="1080p",Hasbro Legends
 https://amg02713-amg02713c11-amgplt0852.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg02713-amg02713c11-amgplt0852/playlist.m3u8
 #EXTINF:-1 tvg-id="HBCUGOSports.us@SD" tvg-name="HBCU-GO Sports" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/TY6sx5W.png" group-title="USA | Sports" x-tier="community" x-status="verified" x-quality="720p",HBCU-GO Sports
@@ -965,12 +891,6 @@ https://livefta.malimarcdn.com/ftaedge00/hmongstartv.sdp/playlist.m3u8
 https://livefta.malimarcdn.com/ftaedge00/cvabroadcasting.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="HollyWire.us@SD" tvg-name="HollyWire" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/oVNjFoj.png" group-title="USA | Entertainment" x-tier="community" x-status="verified" x-quality="720p",HollyWire
 https://di1slo8304ver.cloudfront.net/playlist.m3u8
-#EXTINF:-1 tvg-id="HSN.us@East" tvg-name="HSN" tvg-country="US" tvg-language="English" tvg-logo="https://companieshouse.sgp1.cdn.digitaloceanspaces.com/companieshouse.ph/brand-logos/hsn-home-shopping-network-inc--42004006053_7ba45e2874914ab628d53bbc665bb066_c02c9fb9e6.jpg" group-title="USA | Lifestyle" x-tier="community" x-status="verified" x-quality="1080p",HSN
-https://986a99ca.wurl.com/v1/hsn_samsung/vizio_us/latest/main/hls/playlist.m3u8
-#EXTINF:-1 tvg-id="HSN.us@West" tvg-name="HSN (West)" tvg-country="US" tvg-language="English" tvg-logo="https://companieshouse.sgp1.cdn.digitaloceanspaces.com/companieshouse.ph/brand-logos/hsn-home-shopping-network-inc--42004006053_7ba45e2874914ab628d53bbc665bb066_c02c9fb9e6.jpg" group-title="USA | Lifestyle" x-tier="community" x-status="verified" x-quality="720p",HSN (West)
-https://qvc-amd-live.akamaized.net/hls/live/2034113/lshsn1uswest/master.m3u8
-#EXTINF:-1 tvg-id="HSN2.us@SD" tvg-name="HSN2" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/qCJ9Poe.png" group-title="USA | Lifestyle" x-tier="community" x-status="verified" x-quality="720p",HSN2
-https://qvc-amd-live.akamaized.net/hls/live/2034113/lshsn2us/master.m3u8
 #EXTINF:-1 tvg-id="HTV.us@SD" tvg-name="HTV" tvg-country="US" tvg-language="Spanish" tvg-logo="https://i.imgur.com/NlKFNHS.png" group-title="USA | Music" x-tier="community" x-status="verified" x-quality="720p",HTV
 https://streaming.onnethn.com/HTV/playlist.m3u8
 #EXTINF:-1 tvg-id="HTV1HoustonTelevision.us@SD" tvg-name="HTV 1 Houston Television" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/zvj1boM.jpg" group-title="USA | Legislative" x-tier="community" x-status="verified" x-quality="720p",HTV 1 Houston Television
@@ -1003,16 +923,10 @@ https://itiswrittentv.akamaized.net/xR8gyATuHMVx69u9G79DXnpNRL/playlist.m3u8
 https://rpn3.bozztv.com/jbstv-srt/srt-push/jbstv/playlist.m3u8
 #EXTINF:-1 tvg-id="JewishLifeTelevision.us@SD" tvg-name="Jewish Life Television" tvg-country="US" tvg-language="English" tvg-logo="https://yt3.googleusercontent.com/i6ETvgNzA8vvGCo-Ih6eo2XZUwz2VVMnstLyNZVXBlwa4uOeUIEl-3tzphB8phJaibe-FPQ5Fw=s512-c-k-c0x00ffffff-no-rj" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Jewish Life Television
 https://jlt-jltv-xumo.otteravision.com/jlt/jltv/jltv.m3u8
-#EXTINF:-1 tvg-id="JoelOsteenNetwork.us@SD" tvg-name="Joel Osteen Network" tvg-country="US" tvg-language="English" tvg-logo="https://www.tablotv.com/wp-content/uploads/2025/05/Osteen_black.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Joel Osteen Network
-https://linear-860.frequency.stream/mt/vizio/860/hls/master/playlist.m3u8
-#EXTINF:-1 tvg-id="JoelOsteenNetwork.us@HD" tvg-name="Joel Osteen Network" tvg-country="US" tvg-language="English" tvg-logo="https://www.tablotv.com/wp-content/uploads/2025/05/Osteen_black.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Joel Osteen Network
-https://linear-860.frequency.stream/dist/xumo/860/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="JohnnyCarsonTV.us@SD" tvg-name="Johnny Carson TV" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/KBTqpJ7.png" group-title="USA | Series" x-tier="community" x-status="verified" x-quality="1080p",Johnny Carson TV
 https://vizioaaaa-johnnycarson-vizio-8fyqr.amagi.tv/playlist/vizioAAAA-johnnycarson-vizio/playlist.m3u8
 #EXTINF:-1 tvg-id="Journy.us@SD" tvg-name="Journy" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/1JNrLxq.png" group-title="USA | Lifestyle" x-tier="community" x-status="verified" x-quality="720p",Journy
 https://d3s3a5c7f101eb.cloudfront.net/playlist.m3u8
-#EXTINF:-1 tvg-id="JudgeFaith.us@SD" tvg-name="Judge Faith" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/BXgfOzW.png" group-title="USA | Series" x-tier="community" x-status="verified" x-quality="1080p",Judge Faith
-https://amg18477-mycode-amg18477c1-vizio-us-9644.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="JudgeNosey.us@US" tvg-name="Judge Nosey" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/S4r98AB.png" group-title="USA | Series" x-tier="community" x-status="verified" x-quality="1080p",Judge Nosey
 https://amg00514-noseybaxterllc-realnosey-cineverse-tqbpv.amagi.tv/playlist/amg00514-noseybaxterllc-realnosey-cineverse/playlist.m3u8
 #EXTINF:-1 tvg-id="JustforLaughsGags.us@SD" tvg-name="Just for Laughs Gags" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/HjVEVMJ.png" group-title="USA | Entertainment" x-tier="community" x-status="verified" x-quality="1080p",Just for Laughs Gags
@@ -1361,10 +1275,6 @@ https://d1g3ue0w0jg45k.cloudfront.net/POWERNATION.m3u8
 https://a-cdn.klowdtv.com/live3/pursuit_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="PursuitUP.us@SD" tvg-name="PursuitUP" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/5Vzwqts.png" group-title="USA | Lifestyle" x-tier="community" x-status="verified" x-quality="1080p",PursuitUP
 https://linear-205.frequency.stream/dist/xumo/205/hls/master/playlist.m3u8
-#EXTINF:-1 tvg-id="QVC2.us@SD" tvg-name="QVC2" tvg-country="US" tvg-language="English" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIPNA49_pDj7O2xfFVC8wTrncxzUXpHyVhcQ&s" group-title="USA | Lifestyle" x-tier="community" x-status="verified" x-quality="720p",QVC2
-https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc2us/master.m3u8
-#EXTINF:-1 tvg-id="QVC3.us@SD" tvg-name="QVC3" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/edswdOO.png" group-title="USA | Lifestyle" x-tier="community" x-status="verified" x-quality="720p",QVC3
-https://qvc-amd-live.akamaized.net/hls/live/2034113/lsqvc3us/master.m3u8
 #EXTINF:-1 tvg-id="RacerSelect.us@SD" tvg-name="Racer Select" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/CurtYvn.png" group-title="USA | Sports" x-tier="community" x-status="verified" x-quality="1080p",Racer Select
 https://d85qrcmltdfp8.cloudfront.net/MAVTV_Select.m3u8
 #EXTINF:-1 tvg-id="RadiantTV.us@SD" tvg-name="RadiantTV" tvg-country="US" tvg-language="English" tvg-logo="https://st1-fs.cdn01.net/l/static/lc/firetv_images/0001112/0001112_icon512x512.jpg?v=4" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",RadiantTV
@@ -1453,8 +1363,6 @@ https://broadcaster-1.cclouds.in/srt-2/channel2_abr/playlist.m3u8
 https://broadcaster-1.cclouds.in/srt/channel1_abr/playlist.m3u8
 #EXTINF:-1 tvg-id="ShalomWorldPrayer.us@SD" tvg-name="Shalom World Prayer" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/uUrTto3.png" group-title="USA | Culture" x-tier="community" x-status="verified" x-quality="1080p",Shalom World Prayer
 https://broadcaster-1.cclouds.in/srt-4/channel4_abr/playlist.m3u8
-#EXTINF:-1 tvg-id="ShopLC.us@SD" tvg-name="Shop LC" tvg-country="US" tvg-language="English" tvg-logo="https://d1yjjnpx0p53s8.cloudfront.net/styles/logo-thumbnail/s3/062018/untitled-1_121.png?ZVD_C9lESJsKJoZZ8ooFfVYp_YenkUOx&itok=mX2kdNaO" group-title="USA | Lifestyle" x-tier="community" x-status="verified" x-quality="1080p",Shop LC
-https://cdn-shop-lc-01.vos360.video/Content/HLS_HLS/Live/channel(ShopLCStirrTV)/master.m3u8
 #EXTINF:-1 tvg-id="ShoutFactoryTV.us@SD" tvg-name="Shout! Factory TV" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/AgoGr6y.png" group-title="USA | General" x-tier="community" x-status="verified" x-quality="1080p",Shout! Factory TV
 https://d1s1wrpgemt9re.cloudfront.net/Shout_TV.m3u8
 #EXTINF:-1 tvg-id="SlopesTV.us@SD" tvg-name="Slopes TV" tvg-country="US" tvg-language="English" tvg-logo="https://i.imgur.com/8bzAfgK.png" group-title="USA | Sports" x-tier="community" x-status="verified" x-quality="720p",Slopes TV
