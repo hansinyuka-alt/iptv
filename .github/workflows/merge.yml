@@ -35,12 +35,17 @@ jobs:
               "qvc", "hsn", "tjc", "gem shopping",
               "shop lc", "shopping channel", "tv shop",
               "teleshopping", "home shopping", "infomercial",
-              "advertising channel", "faith", "gospel",
-              "church", "bible", "christian", "catholic",
-              "daystar", "3abn", "himlen tv7", "taevas tv7",
-              "taivas tv7", "joel osteen", "alkarma",
-              "almagd", "ibc bakthi", "akaal",
-              "miracle channel", "miracle tv",
+              "advertising channel",
+              "faith", "gospel", "church", "bible",
+              "christian", "catholic", "daystar", "3abn",
+              "himlen tv7", "taevas tv7", "taivas tv7",
+              "joel osteen", "alkarma", "almagd",
+              "ibc bakthi", "akaal", "miracle channel",
+              "miracle tv", "tbn", "trinity broadcasting",
+              "god tv", "christian tv", "christ tv",
+              "the word network", "inspiration tv",
+              "ctn", "enlace", "worship", "praise",
+              "ministry", "ministries", "orthodox",
               "arabic", "العربية", "عربي", "al arabiya",
               "alarabiya", "rotana", "dubai tv",
               "abu dhabi tv", "sharjah tv", "oman tv",
@@ -51,7 +56,11 @@ jobs:
               "german dub", "italian dub", "portuguese dub",
               "turkish dub", "polish dub",
               "iran international", "kalemeh",
-              "farsi", "persian", "gillette"
+              "farsi", "persian", "gillette",
+              "tap tv", "taptv", "smctv", "rvtv", "mcn",
+              "cvtv", "cvc", "cmap", "can tv",
+              "batv", "atxn", "panjab tv", "punjab tv",
+              "detroit"
           ]
 
           allowed_languages = {
@@ -103,19 +112,22 @@ jobs:
 
               return country_code in ("se", "uk", "us")
 
+          def is_radio(info):
+              s = normalize(info)
+              name = normalize(channel_name(info))
+              group = normalize(get_attr(info, "group-title"))
+
+              return (
+                  "radio" in name
+                  or "radio" in group
+                  or "radio station" in s
+              )
+
           def is_news(info):
               s = normalize(info)
               return any(x in s for x in (
                   "news", "nyheter", "breaking news", "world news"
               ))
-
-          def keep_news(info, country_code):
-              if country_code == "se":
-                  return True
-
-              s = normalize(info)
-              return any(normalize(name) in s
-                         for name in international_news)
 
           def is_business(info):
               s = normalize(info)
@@ -126,13 +138,20 @@ jobs:
                   "finance", "stock market"
               ))
 
+          def keep_news(info, country_code):
+              if country_code == "se":
+                  return True
+
+              s = normalize(info)
+              return any(normalize(name) in s
+                         for name in international_news)
+
           def is_weather(info):
               s = normalize(info)
               return any(x in s for x in (
                   "weather channel", "weather nation",
                   "weather", "meteo", "meteorology",
-                  "vaderv", "vaderkanalen", "väder",
-                  "väderkanalen"
+                  "vaderkanalen", "väder", "väderkanalen"
               ))
 
           def news_key(info):
@@ -162,6 +181,28 @@ jobs:
 
               return None
 
+          def is_local_us_network(info):
+              name = normalize(channel_name(info))
+
+              if "abc news live" in name:
+                  return False
+              if "cbs news" in name:
+                  return False
+              if "fox news" in name or "fox business" in name:
+                  return False
+              if "nbc news now" in name:
+                  return False
+
+              # Lokala ABC- och CBS-stationer samt övriga NBC-flöden.
+              if re.search(r"\babc\b", name):
+                  return True
+              if re.search(r"\bcbs\b", name):
+                  return True
+              if re.search(r"\bnbc\b", name):
+                  return True
+
+              return False
+
           def classify(info):
               s = normalize(info)
 
@@ -170,6 +211,9 @@ jobs:
 
               if is_news(info):
                   return "Nyheter"
+
+              if is_weather(info):
+                  return "Väder"
 
               if any(x in s for x in (
                   "movie", "movies", "cinema", "film",
@@ -219,8 +263,8 @@ jobs:
                   return "Barn"
 
               if any(x in s for x in (
-                  "music", "musik", "radio",
-                  "concert", "mtv", "vevo"
+                  "music", "musik", "concert",
+                  "mtv", "vevo"
               )):
                   return "Musik"
 
@@ -300,8 +344,20 @@ jobs:
               for entry in entries:
                   info = entry[0]
                   s = normalize(info)
+                  name = normalize(channel_name(info))
+                  group = normalize(get_attr(info, "group-title"))
 
+                  # Ta bort USA Culture.
+                  if code == "us" and "usa culture" in group:
+                      removed += 1
+                      continue
+
+                  # Ta bort oönskade kanaler och radiokanaler.
                   if any(normalize(word) in s for word in blocked):
+                      removed += 1
+                      continue
+
+                  if is_radio(info):
                       removed += 1
                       continue
 
@@ -309,19 +365,26 @@ jobs:
                       removed += 1
                       continue
 
-                  # Behåll endast svenska väderkanaler.
+                  # Endast svenska väderkanaler.
                   if is_weather(info) and code != "se":
                       removed += 1
                       continue
 
-                  # Ta bort lokala utländska nyhetskanaler.
-                  if (is_news(info)
-                      and not is_business(info)
-                      and not keep_news(info, code)):
+                  # Ta bort lokala amerikanska ABC/CBS/NBC-stationer.
+                  if code == "us" and is_local_us_network(info):
                       removed += 1
                       continue
 
-                  # En version av varje större internationell nyhetskanal.
+                  # Ta bort lokala och oönskade nyhetskanaler.
+                  if (
+                      is_news(info)
+                      and not is_business(info)
+                      and not keep_news(info, code)
+                  ):
+                      removed += 1
+                      continue
+
+                  # En version av varje större nyhetskanal.
                   key = news_key(info)
                   if key:
                       if key in seen_news:
@@ -329,7 +392,8 @@ jobs:
                           continue
                       seen_news.add(key)
 
-                  name_key = normalize(channel_name(info))
+                  # Ta bort identiska kanalnamn.
+                  name_key = name
                   if name_key in seen_titles:
                       removed += 1
                       continue
@@ -363,20 +427,20 @@ jobs:
                       + unique
                   )
 
-                  # Alla svenska kanaler hålls i Sverige-gruppen.
+                  # Alla svenska kanaler i Sverige-gruppen.
                   if code == "se":
-                      group = "Sverige"
+                      new_group = "Sverige"
                   else:
                       category = classify(info)
 
                       if category:
-                          group = category
+                          new_group = category
                       else:
                           original = (
                               get_attr(entry[0], "group-title")
                               or "Övrigt"
                           )
-                          group = f"{country} | {original}"
+                          new_group = f"{country} | {original}"
 
                   if re.search(
                       r"""group-title=["'][^"']*["']""",
@@ -385,7 +449,7 @@ jobs:
                   ):
                       entry[0] = re.sub(
                           r"""group-title=["'][^"']*["']""",
-                          f'group-title="{group}"',
+                          f'group-title="{new_group}"',
                           entry[0],
                           count=1,
                           flags=re.IGNORECASE
@@ -393,7 +457,7 @@ jobs:
                   else:
                       entry[0] = entry[0].replace(
                           ",",
-                          f' group-title="{group}",',
+                          f' group-title="{new_group}",',
                           1
                       )
 
