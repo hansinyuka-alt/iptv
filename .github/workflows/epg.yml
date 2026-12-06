@@ -49,8 +49,28 @@ jobs:
         run: python3 build_epg.py --playlist combined.m3u --source-root epg-src/sites --output epg.channels.xml
 
       - name: Download programme listings
-        run: NODE_OPTIONS=--max-old-space-size=6000 npm run grab -- --channels=../epg.channels.xml --output=../epg.xml --days=2 --maxConnections=4
+        run: NODE_OPTIONS=--max-old-space-size=6000 npm run grab -- --channels=../epg.channels.xml --output=../epg.xml --days=2 --maxConnections=1
         working-directory: epg-src
+
+      - name: Remove channels without programme data
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          path = Path("epg.xml")
+          tree = ET.parse(path)
+          root = tree.getroot()
+          programme_ids = {item.get("channel") for item in root.findall("programme")}
+          before = len(root.findall("channel"))
+          for channel in list(root.findall("channel")):
+              if channel.get("id") not in programme_ids:
+                  root.remove(channel)
+          after = len(root.findall("channel"))
+          ET.indent(root, space="  ")
+          tree.write(path, encoding="utf-8", xml_declaration=True)
+          print(f"Tog bort {before - after} tomma kanaler; {after} har programdata.")
+          PY
 
       - name: Validate generated guide
         run: |
