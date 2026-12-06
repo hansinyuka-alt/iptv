@@ -46,7 +46,13 @@ jobs:
               "al arabiya", "alarabiya",
               "rotana", "dubai tv", "abu dhabi tv",
               "sharjah tv", "oman tv", "kuwait tv",
-              "saudi tv"
+              "saudi tv""spanish dub", "espanol dub", "español",
+"french dub", "français dub", "francais dub",
+"hindi dub", "russian dub", "arabic dub",
+"german dub", "italian dub", "portuguese dub",
+"turkish dub", "polish dub",
+"group-title=\"spanish\"",
+"group-title=\"french\"",
           ]
 
           def classify(info):
