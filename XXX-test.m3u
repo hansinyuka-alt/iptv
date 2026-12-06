@@ -1,0 +1,12 @@
+#EXTM3U
+# Separat XXX-testlista. Externa källor – ej verifierade; vissa adresser kan vara gamla eller otillgängliga.
+#EXTINF:-1 group-title="XXX | Test",XXX M3U – iptvmate
+https://iptvmate.net/files/xxx.m3u
+#EXTINF:-1 group-title="XXX | Test",Adult M3U – iptvmate
+https://iptvmate.net/files/adult.m3u
+#EXTINF:-1 group-title="XXX | Test",Blandad IPTV – GitHub Play1
+https://raw.githubusercontent.com/sacuar/MyIPTV/main/Play1.m3u
+#EXTINF:-1 group-title="XXX | Test",Äldre XXX M3U – adultm3u 1
+https://adultm3u.com/dl/x-adultm3u-com-07-03-2022.m3u
+#EXTINF:-1 group-title="XXX | Test",Äldre XXX M3U – adultm3u 2
+https://adultm3u.com/dl/x-adultm3u-com-07-03-2022-2.m3u
