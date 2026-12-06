@@ -67,7 +67,7 @@ jobs:
           def has_blocked_language(info):
               # Läs språkfältet i M3U-radens metadata.
               match = re.search(
-                  r'tvg-language=["\\']([^"\\']*)["\\']',
+                  r"""tvg-language=["']([^"']*)["']""",
                   info,
                   re.IGNORECASE
               )
