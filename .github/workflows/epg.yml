@@ -1,0 +1,80 @@
+name: Build Kodi EPG guide
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "combined.m3u"
+      - "build_epg.py"
+      - ".github/workflows/epg.yml"
+  schedule:
+    - cron: "20 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-kodi-epg
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out playlist repository
+        uses: actions/checkout@v4
+
+      - name: Check out EPG grabber
+        uses: actions/checkout@v4
+        with:
+          repository: iptv-org/epg
+          ref: master
+          path: epg-src
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: epg-src/package-lock.json
+
+      - name: Install EPG grabber
+        run: npm ci
+        working-directory: epg-src
+
+      - name: Match channels to EPG sources
+        run: python3 build_epg.py --playlist combined.m3u --source-root epg-src/sites --output epg.channels.xml
+
+      - name: Download programme listings
+        run: NODE_OPTIONS=--max-old-space-size=6000 npm run grab -- --channels=../epg.channels.xml --output=../epg.xml --days=2 --maxConnections=4
+        working-directory: epg-src
+
+      - name: Validate generated guide
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+
+          root = ET.parse("epg.xml").getroot()
+          channels = root.findall("channel")
+          programmes = root.findall("programme")
+          print(f"EPG-kanaler: {len(channels)}")
+          print(f"Programrader: {len(programmes)}")
+          if not channels or not programmes:
+              raise SystemExit("EPG-filen saknar kanaler eller programdata")
+          PY
+
+      - name: Publish guide
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add epg.xml
+          if git diff --cached --quiet; then
+            echo "EPG-guiden är oförändrad"
+            exit 0
+          fi
+          git commit -m "Update Kodi EPG guide"
+          git pull --rebase origin main
+          git push
