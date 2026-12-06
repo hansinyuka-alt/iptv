@@ -496,6 +496,103 @@ jobs:
 
                   entries_all.append(entry)
 
+
+          # Add selected free-to-air channels missing from the main country lists.
+          extra_channels = {
+              "great! movies": "Film | Blandat",
+              "great! romance": "Film | Romantik",
+              "talking pictures tv": "Film | Klassiker",
+              "docurama": "Dokumentärer",
+              "nhk world japan": "Dokumentärer",
+              "nasa tv media": "Dokumentärer",
+              "retro tv": "Film | Klassiker",
+              "drybar comedy": "Film | Komedi",
+              "cheddar": "Business & Ekonomi"
+          }
+
+          existing_clean = {
+              normalize(re.sub(r"[ⓈⒼⓎ]", "", channel_name(e[0])))
+              for e in entries_all
+          }
+
+          for source_url in (
+              "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_uk.m3u8",
+              "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_usa.m3u8"
+          ):
+              try:
+                  data = urllib.request.urlopen(source_url, timeout=60).read().decode("utf-8-sig")
+              except Exception as e:
+                  print(f"Kunde inte hämta extrakanaler: {e}")
+                  continue
+
+              current = []
+              for line in data.replace("\r", "").splitlines() + ["#END"]:
+                  if line.startswith("#EXTINF"):
+                      if current:
+                          info = current[0]
+                          name = normalize(re.sub(r"[ⓈⒼⓎ]", "", channel_name(info)))
+                          if name in extra_channels and name not in existing_clean:
+                              streams = [
+                                  x.strip() for x in current[1:]
+                                  if x.strip().startswith(("http://", "https://"))
+                              ]
+                              unique = [x for x in streams if x not in seen_urls]
+                              if unique:
+                                  new_group = extra_channels[name]
+                                  info = re.sub(
+                                      r"""group-title=["'][^"']*["']""",
+                                      f'group-title="{new_group}"',
+                                      info, count=1, flags=re.IGNORECASE
+                                  )
+                                  entries_all.append([info] + unique)
+                                  seen_urls.update(unique)
+                                  existing_clean.add(name)
+                      current = [line]
+                  elif current and line != "#END":
+                      current.append(line)
+
+          # Add licensed free VOD as separate Kodi groups; these entries are not
+          # stream-probed here because the source list contains direct media files.
+          vod_entries = []
+          vod_titles = set()
+          for source_url, vod_group in (
+              ("https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/movies.m3u", "VOD | Film"),
+              ("https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/series.m3u", "VOD | Serier")
+          ):
+              try:
+                  data = urllib.request.urlopen(source_url, timeout=120).read().decode("utf-8-sig")
+              except Exception as e:
+                  print(f"Kunde inte hämta VOD: {e}")
+                  continue
+
+              current = []
+              for line in data.replace("\r", "").splitlines() + ["#END"]:
+                  if line.startswith("#EXTINF"):
+                      if current:
+                          info = current[0]
+                          title = normalize(channel_name(info))
+                          licence = get_attr(info, "x-licence")
+                          streams = [
+                              x.strip() for x in current[1:]
+                              if x.strip().startswith(("http://", "https://"))
+                          ]
+                          unique = [x for x in streams if x not in seen_urls]
+                          if licence and title not in vod_titles and unique:
+                              info = re.sub(
+                                  r"""group-title=["'][^"']*["']""",
+                                  f'group-title="{vod_group}"',
+                                  info, count=1, flags=re.IGNORECASE
+                              )
+                              comments = [x for x in current[1:] if x.startswith("#")]
+                              vod_entries.append([info] + comments + unique)
+                              seen_urls.update(unique)
+                              vod_titles.add(title)
+                      current = [line]
+                  elif current and line != "#END":
+                      current.append(line)
+
+          print(f"VOD-poster tillagda: {len(vod_entries)}")
+
           print("Kontrollerar strömlänkar...")
 
           with ThreadPoolExecutor(max_workers=12) as executor:
@@ -508,6 +605,9 @@ jobs:
                   output.extend(entry)
               else:
                   removed += 1
+
+          for entry in vod_entries:
+              output.extend(entry)
 
           with open("combined.m3u", "w", encoding="utf-8") as f:
               f.write("\n".join(output) + "\n")
