@@ -10,3 +10,14 @@ http://dai2.xumo.com/xumocdn/p=roku/amagi_hls_data_xumo1212A-filmrisefreemovies/
 http://dai2.xumo.com/xumocdn/p=roku/amagi_hls_data_xumo1212A-rokufilmrisesci-fi/CDN/master.m3u8
 #EXTINF:-1 tvg-name="Pluto TV Action" group-title="TEST | Film",Pluto TV Action
 http://service-stitcher.clusters.pluto.tv/stitch/hls/channel/561d7d484dc7c8770484914a/master.m3u8?terminate=false&deviceType=web&deviceMake=web&deviceModel=web&sid=54&deviceId=561d7d484dc7c8770484914a&deviceVersion=DNT&appVersion=DNT&deviceDNT=0&userId=&advertisingId=&deviceLat=&deviceLon=&app_name=&appName=web&buildVersion=&appStoreUrl=&architecture=&includeExtendedEvents=false&marketingRegion=US&serverSideAds=false
+# Externa M3U-källor för separat test. Dessa är spellistor, inte verifierade direktkanaler.
+#EXTINF:-1 group-title="XXX | Testkällor",XXX M3U – iptvmate (xxx.m3u)
+https://iptvmate.net/files/xxx.m3u
+#EXTINF:-1 group-title="XXX | Testkällor",XXX M3U – iptvmate (adult.m3u)
+https://iptvmate.net/files/adult.m3u
+#EXTINF:-1 group-title="XXX | Testkällor",Blandad M3U – GitHub Play1
+https://raw.githubusercontent.com/sacuar/MyIPTV/main/Play1.m3u
+#EXTINF:-1 group-title="XXX | Testkällor",Äldre XXX M3U – adultm3u 1
+https://adultm3u.com/dl/x-adultm3u-com-07-03-2022.m3u
+#EXTINF:-1 group-title="XXX | Testkällor",Äldre XXX M3U – adultm3u 2
+https://adultm3u.com/dl/x-adultm3u-com-07-03-2022-2.m3u
