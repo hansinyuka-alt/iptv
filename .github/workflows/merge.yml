@@ -40,15 +40,18 @@ jobs:
               "daystar", "3abn", "himlen tv7", "taevas tv7",
               "taivas tv7", "joel osteen", "alkarma",
               "almagd", "ibc bakthi", "akaal",
-              "miracle channel", "miracle tv", "arabic",
-              "العربية", "عربي", "al arabiya", "alarabiya",
-              "rotana", "dubai tv", "abu dhabi tv",
-              "sharjah tv", "oman tv", "kuwait tv",
-              "saudi tv", "spanish dub", "espanol dub",
-              "español", "french dub", "français dub",
-              "francais dub", "hindi dub", "russian dub",
-              "arabic dub", "german dub", "italian dub",
-              "portuguese dub", "turkish dub", "polish dub"
+              "miracle channel", "miracle tv",
+              "arabic", "العربية", "عربي", "al arabiya",
+              "alarabiya", "rotana", "dubai tv",
+              "abu dhabi tv", "sharjah tv", "oman tv",
+              "kuwait tv", "saudi tv",
+              "spanish dub", "espanol dub", "español",
+              "french dub", "français dub", "francais dub",
+              "hindi dub", "russian dub", "arabic dub",
+              "german dub", "italian dub", "portuguese dub",
+              "turkish dub", "polish dub",
+              "iran international", "kalemeh",
+              "farsi", "persian", "gillette"
           ]
 
           allowed_languages = {
@@ -63,7 +66,7 @@ jobs:
               "cbs news", "euronews", "reuters",
               "associated press", "ap news", "bloomberg",
               "abc news live", "nbc news now", "cnbc",
-              "nhk world", "wion"
+              "fox news", "nhk world", "wion"
           ]
 
           def normalize(value):
@@ -82,6 +85,9 @@ jobs:
               )
               return match.group(1).strip() if match else ""
 
+          def channel_name(info):
+              return info.split(",", 1)[-1].strip()
+
           def allowed_language(info, country_code):
               raw = get_attr(info, "tvg-language")
 
@@ -95,8 +101,6 @@ jobs:
                       allowed_languages
                   )
 
-              # Utan språkmetadata behålls bara svenska,
-              # brittiska och amerikanska källor.
               return country_code in ("se", "uk", "us")
 
           def is_news(info):
@@ -106,48 +110,73 @@ jobs:
               ))
 
           def keep_news(info, country_code):
-              s = normalize(info)
-
               if country_code == "se":
                   return True
 
-              return any(
-                  normalize(name) in s
-                  for name in international_news
-              )
-
-          def is_local_us_cbs(info):
               s = normalize(info)
+              return any(normalize(name) in s
+                         for name in international_news)
 
-              if "cbs" not in s:
-                  return False
+          def is_business(info):
+              s = normalize(info)
+              return any(x in s for x in (
+                  "fox business", "yahoo finance",
+                  "charles schwab", "cnbc", "bloomberg",
+                  "marketwatch", "financial news",
+                  "finance", "stock market"
+              ))
 
-              local_words = [
-                  "baltimore", "miami", "sacramento",
-                  "kiro-tv", "kmtv-tv", "kpax-tv",
-                  "kwtv-dt", "kztv", "wanf", "wcbi-tv",
-                  "wdef-tv", "wf sb", "wfsb", "whio-tv",
-                  "wjax-tv", "wky t", "wkyt", "wtkr",
-                  "wvlt-tv"
+          def is_weather(info):
+              s = normalize(info)
+              return any(x in s for x in (
+                  "weather channel", "weather nation",
+                  "weather", "meteo", "meteorology",
+                  "vaderv", "vaderkanalen", "väder",
+                  "väderkanalen"
+              ))
+
+          def news_key(info):
+              s = normalize(channel_name(info))
+
+              brands = [
+                  ("bbc", ("bbc news", "bbc world")),
+                  ("abc", ("abc news live",)),
+                  ("cbs", ("cbs news",)),
+                  ("nbc", ("nbc news now",)),
+                  ("fox", ("fox news",)),
+                  ("cnn", ("cnn international",)),
+                  ("sky", ("sky news",)),
+                  ("france24", ("france 24",)),
+                  ("dw", ("dw news",)),
+                  ("reuters", ("reuters",)),
+                  ("ap", ("associated press", "ap news")),
+                  ("euronews", ("euronews",)),
+                  ("aljazeera", ("al jazeera english",)),
+                  ("nhk", ("nhk world",)),
+                  ("wion", ("wion",))
               ]
 
-              return (
-                  "cbs news" not in s
-                  or any(x.replace(" ", "") in s.replace(" ", "")
-                         for x in local_words)
-              )
+              for key, names in brands:
+                  if any(name in s for name in names):
+                      return key
+
+              return None
 
           def classify(info):
               s = normalize(info)
 
-              film_words = [
+              if is_business(info):
+                  return "Business & Ekonomi"
+
+              if is_news(info):
+                  return "Nyheter"
+
+              if any(x in s for x in (
                   "movie", "movies", "cinema", "film",
                   "filmrise", "frightflix", "scream",
                   "western", "sci-fi", "science fiction",
                   "thriller", "horror"
-              ]
-
-              if any(x in s for x in film_words):
+              )):
                   if any(x in s for x in (
                       "horror", "scream", "fright"
                   )):
@@ -182,9 +211,6 @@ jobs:
                       return "Film | Action och thriller"
 
                   return "Film | Blandat"
-
-              if is_news(info):
-                  return "Nyheter"
 
               if any(x in s for x in (
                   "kids", "children", "cartoon",
@@ -222,9 +248,7 @@ jobs:
                           }
                       )
 
-                      with urllib.request.urlopen(
-                          req, timeout=6
-                      ):
+                      with urllib.request.urlopen(req, timeout=6):
                           return True
 
                   except urllib.error.HTTPError as e:
@@ -240,6 +264,8 @@ jobs:
           output = ["#EXTM3U"]
           removed = 0
           seen_urls = set()
+          seen_titles = set()
+          seen_news = set()
           entries_all = []
 
           for country, code in countries:
@@ -283,13 +309,31 @@ jobs:
                       removed += 1
                       continue
 
-                  if code == "us" and is_local_us_cbs(info):
+                  # Behåll endast svenska väderkanaler.
+                  if is_weather(info) and code != "se":
                       removed += 1
                       continue
 
-                  if is_news(info) and not keep_news(info, code):
+                  # Ta bort lokala utländska nyhetskanaler.
+                  if (is_news(info)
+                      and not is_business(info)
+                      and not keep_news(info, code)):
                       removed += 1
                       continue
+
+                  # En version av varje större internationell nyhetskanal.
+                  key = news_key(info)
+                  if key:
+                      if key in seen_news:
+                          removed += 1
+                          continue
+                      seen_news.add(key)
+
+                  name_key = normalize(channel_name(info))
+                  if name_key in seen_titles:
+                      removed += 1
+                      continue
+                  seen_titles.add(name_key)
 
                   streams = [
                       x.strip() for x in entry[1:]
@@ -301,7 +345,6 @@ jobs:
                       continue
 
                   unique = []
-
                   for stream in streams:
                       if stream not in seen_urls:
                           seen_urls.add(stream)
@@ -320,16 +363,20 @@ jobs:
                       + unique
                   )
 
-                  category = classify(info)
-
-                  if category:
-                      group = category
+                  # Alla svenska kanaler hålls i Sverige-gruppen.
+                  if code == "se":
+                      group = "Sverige"
                   else:
-                      original = (
-                          get_attr(entry[0], "group-title")
-                          or "Övrigt"
-                      )
-                      group = f"{country} | {original}"
+                      category = classify(info)
+
+                      if category:
+                          group = category
+                      else:
+                          original = (
+                              get_attr(entry[0], "group-title")
+                              or "Övrigt"
+                          )
+                          group = f"{country} | {original}"
 
                   if re.search(
                       r"""group-title=["'][^"']*["']""",
@@ -365,9 +412,7 @@ jobs:
               else:
                   removed += 1
 
-          with open(
-              "combined.m3u", "w", encoding="utf-8"
-          ) as f:
+          with open("combined.m3u", "w", encoding="utf-8") as f:
               f.write("\n".join(output) + "\n")
 
           count = sum(
@@ -386,6 +431,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add combined.m3u
-          git commit -m "Filter playlist: Swedish and English channels" || echo "No changes"
+          git commit -m "Update filtered IPTV playlist" || echo "No changes"
           git pull --rebase origin main
           git push
