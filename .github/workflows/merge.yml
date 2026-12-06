@@ -527,7 +527,7 @@ jobs:
 
               current = []
               for line in data.replace("\r", "").splitlines() + ["#END"]:
-                  if line.startswith("#EXTINF"):
+                  if line.startswith("#EXTINF") or line == "#END":
                       if current:
                           info = current[0]
                           name = normalize(re.sub(r"[ⓈⒼⓎ]", "", channel_name(info)))
@@ -547,8 +547,8 @@ jobs:
                                   entries_all.append([info] + unique)
                                   seen_urls.update(unique)
                                   existing_clean.add(name)
-                      current = [line]
-                  elif current and line != "#END":
+                      current = [line] if line.startswith("#EXTINF") else []
+                  elif current:
                       current.append(line)
 
           # Add licensed free VOD as separate Kodi groups; these entries are not
@@ -567,7 +567,7 @@ jobs:
 
               current = []
               for line in data.replace("\r", "").splitlines() + ["#END"]:
-                  if line.startswith("#EXTINF"):
+                  if line.startswith("#EXTINF") or line == "#END":
                       if current:
                           info = current[0]
                           title = normalize(channel_name(info))
@@ -587,8 +587,8 @@ jobs:
                               vod_entries.append([info] + comments + unique)
                               seen_urls.update(unique)
                               vod_titles.add(title)
-                      current = [line]
-                  elif current and line != "#END":
+                      current = [line] if line.startswith("#EXTINF") else []
+                  elif current:
                       current.append(line)
 
           print(f"VOD-poster tillagda: {len(vod_entries)}")
