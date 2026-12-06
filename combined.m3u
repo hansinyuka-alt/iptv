@@ -1,0 +1,13 @@
+#EXTM3U
+#EXTINF:-1 group-title="Sverige",Sverige
+https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/se.m3u
+#EXTINF:-1 group-title="Norge",Norge
+https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/no.m3u
+#EXTINF:-1 group-title="Danmark",Danmark
+https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/dk.m3u
+#EXTINF:-1 group-title="Finland",Finland
+https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/fi.m3u
+#EXTINF:-1 group-title="Storbritannien",Storbritannien
+https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/uk.m3u
+#EXTINF:-1 group-title="USA",USA
+https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/us.m3u
