@@ -1,0 +1,63 @@
+name: Build combined IPTV playlist
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Merge country playlists
+        run: |
+          python3 - <<'PY'
+          import urllib.request
+          import re
+
+          countries = [
+              ("Sverige", "se"),
+              ("Norge", "no"),
+              ("Danmark", "dk"),
+              ("Finland", "fi"),
+              ("Storbritannien", "uk"),
+              ("USA", "us")
+          ]
+
+          output = ["#EXTM3U"]
+
+          for country, code in countries:
+              url = f"https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/{code}.m3u"
+              data = urllib.request.urlopen(url, timeout=60).read().decode("utf-8-sig")
+
+              for line in data.replace("\r", "").splitlines():
+                  if not line.strip() or line.startswith("#EXTM3U"):
+                      continue
+
+                  if line.startswith("#EXTINF"):
+                      if 'group-title="' in line:
+                          line = re.sub(
+                              r'group-title="([^"]*)"',
+                              lambda m: f'group-title="{country} | {m.group(1)}"',
+                              line,
+                              count=1
+                          )
+                      else:
+                          line = line.replace(",", f' group-title="{country}",', 1)
+
+                  output.append(line)
+
+          with open("combined.m3u", "w", encoding="utf-8") as f:
+              f.write("\n".join(output) + "\n")
+          PY
+
+      - name: Commit playlist
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add combined.m3u
+          git commit -m "Build combined six-country playlist" || echo "No changes"
+          git push
