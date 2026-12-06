@@ -99,5 +99,6 @@ jobs:
             exit 0
           fi
           git commit -m "Update Kodi EPG guide"
+          rm -f epg.channels.xml
           git pull --rebase origin main
           git push
